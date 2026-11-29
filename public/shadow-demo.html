@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MAIL WALLET — SHADOW CORE demo</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1220;--panel:#121d30;--line:#29364c;--muted:#91a2ba;--blue:#72b7ff;--green:#8ce0ad}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#0b1220,#111d30);font:16px system-ui,-apple-system,sans-serif;color:#eef4ff;min-height:100vh;padding:24px}
+main{max-width:560px;margin:auto}.brand{display:flex;justify-content:space-between;align-items:center;font-weight:800;letter-spacing:.08em}.pill{font-size:12px;border:1px solid #347d5b;color:var(--green);padding:5px 9px;border-radius:99px}
+.card{background:rgba(18,29,48,.94);border:1px solid var(--line);border-radius:20px;padding:22px;margin-top:18px;box-shadow:0 20px 60px #0003}
+.label{font-size:12px;letter-spacing:.12em;color:var(--muted)}.balance{font-size:42px;font-weight:750;margin:7px 0 4px}.email{color:var(--muted)}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}.actions button{background:#24354d;color:white;border:1px solid #344962;border-radius:12px;padding:14px;font-weight:700;cursor:pointer}
+input{width:100%;background:#0b1424;color:white;border:1px solid var(--line);border-radius:10px;padding:13px;margin:7px 0;font:inherit}
+.send{width:100%;border:0;border-radius:11px;background:var(--blue);color:#081322;font-weight:800;padding:14px;margin-top:6px;cursor:pointer}
+.status{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}.status:last-child{border:0}
+.history{color:#d7e4f7;font-size:14px;padding:9px 0;border-bottom:1px solid var(--line)}.note{font-size:12px;color:var(--muted);line-height:1.5;margin-top:16px}
+.toast{min-height:20px;color:var(--green);font-size:14px;margin-top:10px}
+</style></head>
+<body><main>
+<div class="brand"><span>◈ MAIL WALLET</span><span class="pill">SHADOW DEMO</span></div>
+<section class="card">
+<div class="label">MY BALANCE · SYNTHETIC</div><div class="balance" id="balance">$1,250.00</div>
+<div class="email">alex@soft-it.example</div>
+<div class="actions"><button onclick="alert('Demo only: no external payment rails connected.')">↙ Receive</button><button onclick="document.getElementById('recipient').focus()">↗ Send</button></div>
+</section>
+<section class="card"><h2 style="margin-top:0"> @ Transfer</h2>
+<input id="recipient" type="email" placeholder="Recipient @email">
+<input id="amount" type="number" min="0.01" step="0.01" value="25.00" aria-label="Amount">
+<button class="send" onclick="transfer()">SEND DEMO TRANSFER</button><div class="toast" id="toast"></div>
+<p class="note">Transfers change only this browser demo's sample balance. No real funds move.</p>
+</section>
+<section class="card"><h2 style="margin-top:0">SHADOW CORE</h2>
+<div class="status"><span>Transaction monitoring</span><span class="pill">ACTIVE · DEMO</span></div>
+<div class="status"><span>Duplicate detection</span><span class="pill">ON</span></div>
+<div class="status"><span>Human review flag</span><span class="pill">ON</span></div>
+</section>
+<section class="card"><h2 style="margin-top:0">Recent activity</h2><div id="history"><div class="history">Demo wallet initialized · +$1,250.00</div></div></section>
+<p class="note">Prototype only. Not a bank, payment service, or production wallet. Balances and transactions are simulated and reset on reload.</p>
+</main>
+<script>
+let balance=1250;
+function transfer(){
+ const recipient=document.getElementById('recipient').value.trim();
+ const amount=Number(document.getElementById('amount').value);
+ const toast=document.getElementById('toast');
+ if(!recipient.includes('@')||!recipient.includes('.')){toast.textContent='Enter a valid recipient email.';return}
+ if(!Number.isFinite(amount)||amount<=0||amount>balance){toast.textContent='Enter a valid amount within the demo balance.';return}
+ balance=Math.round((balance-amount)*100)/100;
+ document.getElementById('balance').textContent='$'+balance.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+ const item=document.createElement('div');item.className='history';item.textContent='Demo transfer to '+recipient+' · -$'+amount.toFixed(2);
+ document.getElementById('history').prepend(item);toast.textContent='Demo transfer recorded. No real money moved.';
+}
+</script></body></html>

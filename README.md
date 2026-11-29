@@ -19,4 +19,12 @@ Then open the URL shown in the terminal (usually http://localhost:5173).
 - Enter recipient email and amount
 - "Send" transfers (updates local state only)
 - Transaction history
-- Status indicators for monitoring / review
+- Status indicators for monitoring / review (SHADOW CORE)
+- Standalone HTML demo at `/shadow-demo.html`
+
+## SHADOW CORE Demo
+
+A polished standalone HTML version is available at:
+
+- Local: http://localhost:5173/shadow-demo.html
+- Or open `public/shadow-demo.html` directly in a browser
